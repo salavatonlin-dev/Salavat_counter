@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صلوات شمار آنلاین و رایگان؛ شمارش آسان صلوات با طراحی زیبا و مناسب موبایل.">
+  <meta name="theme-color" content="#38bdf8">
+  <title>صلوات شمار آنلاین | صلوات شمار رایگان</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #0f172a;
+      background: linear-gradient(145deg, #e0f7ff, #bae6fd, #7dd3fc);
+    }
+
+    .card {
+      width: min(430px, 100%);
+      padding: 30px 22px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 25px 70px rgba(14,116,144,.20);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #075985;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 28px;
+    }
+
+    .count {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #ffffff, #e0f7ff);
+      border: 8px solid rgba(56,189,248,.28);
+      box-shadow:
+        inset 0 5px 20px rgba(14,165,233,.08),
+        0 15px 35px rgba(14,116,144,.14);
+      font-size: 58px;
+      font-weight: 800;
+      color: #0284c7;
+      user-select: none;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    button {
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    button:active {
+      transform: scale(.92);
+    }
+
+    /* دکمه جمع بزرگ */
+    .plus {
+      grid-column: 1 / -1;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+      border-radius: 50%;
+      font-size: 78px;
+      line-height: 1;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      color: white;
+      border: 6px solid rgba(255,255,255,.8);
+      box-shadow:
+        0 14px 35px rgba(14,165,233,.32),
+        inset 0 3px 8px rgba(255,255,255,.35);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .plus:hover {
+      transform: scale(1.04);
+    }
+
+    /* دکمه های کوچک */
+    .minus,
+    .reset {
+      width: 74px;
+      height: 54px;
+      justify-self: center;
+      border-radius: 20px;
+      font-size: 26px;
+      background: rgba(255,255,255,.9);
+      color: #0369a1;
+      box-shadow: 0 8px 20px rgba(14,116,144,.12);
+    }
+
+    .reset {
+      background: #e0f2fe;
+      font-size: 24px;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* انیمیشن تغییر عدد */
+    .pop {
+      animation: pop .25s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.12);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* انیمیشن شناور */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    /* انیمیشن دکمه */
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow:
+          0 14px 35px rgba(14,165,233,.32),
+          inset 0 3px 8px rgba(255,255,255,.35);
+      }
+      50% {
+        box-shadow:
+          0 18px 45px rgba(14,165,233,.46),
+          inset 0 3px 8px rgba(255,255,255,.45);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div class="icon">📿</div>
+
+    <h1>صلوات شمار آنلاین</h1>
+
+    <p class="subtitle">
+      با آرامش صلوات بفرست و تعدادش را بشمار
+    </p>
+
+    <div id="count" class="count">0</div>
+
+    <div class="buttons">
+
+      <button
+        class="plus"
+        onclick="add()"
+        aria-label="افزودن صلوات">
+        +
+      </button>
+
+      <button
+        class="minus"
+        onclick="subtract()"
+        aria-label="کم کردن صلوات">
+        −
+      </button>
+
+      <button
+        class="reset"
+        onclick="resetCount()"
+        aria-label="ریست کردن">
+        ↻
+      </button>
+
+    </div>
+
+    <p class="hint">
+      تعداد صلوات به‌صورت خودکار در مرورگر ذخیره می‌شود.
+    </p>
+
+    <footer>
+      صلوات شمار • رایگان و ساده
+    </footer>
+
+  </main>
+
+  <script>
+
+    let count = Number(
+      localStorage.getItem("salavatCount") || 0
+    );
+
+    const display = document.getElementById("count");
+
+    function render() {
+
+      display.textContent =
+        count.toLocaleString("fa-IR");
+
+      localStorage.setItem(
+        "salavatCount",
+        count
+      );
+
+      display.classList.remove("pop");
+
+      void display.offsetWidth;
+
+      display.classList.add("pop");
+    }
+
+    function add() {
+      count++;
+      render();
+    }
+
+    function subtract() {
+
+      if (count > 0) {
+        count--;
+        render();
+      }
+
+    }
+
+    function resetCount() {
+
+      if (confirm("تعداد صلوات به صفر برگردد؟")) {
+        count = 0;
+        render();
+      }
+
+    }
+
+    /* کنترل با کیبورد */
+
+    document.addEventListener("keydown", function(e) {
+
+      if (e.key === " " || e.key === "Enter") {
+        add();
+      }
+
+      if (e.key === "ArrowDown" || e.key === "-") {
+        subtract();
+      }
+
+      if (e.key.toLowerCase() === "r") {
+        resetCount();
+      }
+
+    });
+
+    render();
+
+  </script>
+
+</body>
+</html>
